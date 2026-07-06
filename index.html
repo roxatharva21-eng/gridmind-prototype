@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=ND4o4tx8QKNWmXOwMG3uXdruvh915_zLDUgy921uVlD-dCZ-047L5r-V-vN2wQOQjM0ODY1jY_Ujh_vioDAUAoqXyk1sDqWQes_sTndqqI3G6ewUJ1jx-g7AgwvTV2cfBx_9OT0wATfKd5pMwu3WqoTic0EaOJO2OPsKN_UWRvDCJ-zZ0gCVajoqrnxp9v8-DOUyv-2KilXhQ7htgKMzOgYsyX3sFiFLXt_chue_8gILFNs-e5xkpznHWOiAmO7mNTXM2sZuZpjyMm95lmU_o7DIWZmnHM-nvpBnpjATlYjImg6Vt9A9VTg3PJEkXxo2IcgnPgqG6VVkXzia3AtmDw" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVEJJSmRHVnRjRjlrWVhSaEdqOEtNREV4TmpBMk5qVmtaR1V6WldVeU5qUXdNREEyTlRWbU1UWXdZek13WlRJeE1EWTJZelJoTURobU56QTRaRGRpWVJJTEVnY1E2ZXVnN05NREdBRSZmaWxlbmFtZT1HcmlkbWluZF9MaWxhX0dhbWVzX0Fzc2lnbm1lbnQuaHRtbCZvcGk9MTAzMTM1MDUw"/><script type='text/javascript' nonce='23OwgJ1bcKf3onWJcktptg==' src='https://contribution.usercontent.google.com/sveehkKI84mGdY30bV2Je_7eBR_5DsjxN_mu9yslY_GFmB9oeWGSDZ1VlW9IlGbk5ux0-dwPl-H221eNZmNAlQmgQ_8a4e9C-jcp32Q7nuDoOWA6sxcAe-uD737lbLwEuWviI9vNwbKdQvxm3o0v3JLPhKxM_HSyXCHdlM_YZ0Slg8UVnHnWqPyUZKXAeBRA_KqnTRS1XTo_MJvX6vlksT0JoY7deTosZBqSLqnlMfax80F9u5z0giM-tEFpAZZf2tAPtUWZwp8HquGeA9w9guC8-BqokKXcGLquIfu5IzetL_JN0eNRKJAzFvtet4ERb49LXCyqV6ZlnEllHbbEhao0sG9Dp56iYC3SzTOlRQmIxMJv6ntC7uDzFZGNYB0evuevLEHE9bf5diXHkfsV4UVqUY2P8cY4B7IZbJ1bibajoRz6JmnDgEU5O8kF9LlJX6MqLhoqN8EatYfgbedLoYNQoj6mV9l9bvBGJWL-6krb3csqMmFbGNMD8n3A7DCC3-igiZU8UsDfGjSHD7xctZXEhPd06ZhtQ5DBe66L-UcIcOzl86-mg0WbzzZQm37KVFfKNUfZX2NIPGfazns3Sc9Qn9WcmnFIJ3o_HRbqIVaXaPZpw6gr7yerRC3tXvInHuMf1n5jICigGSwF_7JbhWeLleyX9t1mb6bfpm3W0HPmLGjHNS8L26u4aWx6MRaaCPtfAT95BMVvDRsviiA7z2CVEEuQq-athvcZCSkFrOrxXM8'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridmind: Lila Games Assignment</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface: #1e293b;
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --danger: #ef4444;
+        }
+
+        body { 
+            background: var(--bg-color); 
+            color: var(--text-main); 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--surface);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+        }
+
+        h1 { margin: 0 0 10px 0; font-size: 2.5rem; color: var(--primary); }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Game UI */
+        .game-wrapper {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+            margin-bottom: 60px;
+            border: 1px solid #334155;
+        }
+
+        .hud { 
+            display: flex; 
+            justify-content: space-around; 
+            margin-bottom: 20px; 
+            font-size: 1.2rem; 
+            font-weight: 600; 
+            background: #0b1120;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .stat { color: var(--accent); }
+        .stat.hp { color: var(--danger); }
+        .stat.gold { color: #fbbf24; }
+
+        canvas { 
+            background: #0b1120; 
+            border: 2px solid #334155; 
+            border-radius: 8px; 
+            cursor: crosshair; 
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        .controls { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        
+        button { 
+            background: var(--primary); 
+            color: #fff; 
+            border: none; 
+            padding: 14px 28px; 
+            font-size: 1rem; 
+            font-weight: bold; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-2px); }
+        button:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; box-shadow: none; transform: none; }
+
+        /* Writeup UI */
+        .writeup {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .writeup h2 {
+            color: var(--accent);
+            border-bottom: 2px solid #334155;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .writeup h2:first-child { margin-top: 0; }
+        
+        .writeup h3 { color: #e2e8f0; margin-top: 25px; }
+        .writeup p { color: #cbd5e1; margin-bottom: 15px; }
+        .writeup ul { color: #cbd5e1; padding-left: 20px; }
+        .writeup li { margin-bottom: 8px; }
+        .writeup strong { color: #f8fafc; }
+
+        .links-box {
+            background: #0b1120;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            margin-bottom: 40px;
+        }
+        .links-box a { color: var(--accent); text-decoration: none; word-break: break-all; }
+        .links-box a:hover { text-decoration: underline; }
+        
+        /* Instructions overlay */
+        .instructions {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>GRIDMIND</h1>
+        <div class="subtitle">Interactive Prototype & Design Document for Lila Games</div>
+    </header>
+
+    <div class="container">
+        <!-- GAME SECTION -->
+        <div class="game-wrapper">
+            <h2 style="margin-top: 0; color: #f8fafc;">Playable Prototype</h2>
+            <div class="instructions">
+                <strong>Core Loop:</strong> 1. Draft Units ($10). 2. Click two Lv1 units to merge into Lv2. 3. Execute Wave.
+            </div>
+            
+            <div class="hud">
+                <div>Wave: <span id="wave" class="stat">1</span></div>
+                <div>Credits: <span id="gold" class="stat gold">50</span></div>
+                <div>Core HP: <span id="hp" class="stat hp">10</span></div>
+            </div>
+            
+            <canvas id="gameCanvas" width="400" height="500"></canvas>
+            
+            <div class="controls">
+                <button id="btnDraft" onclick="draftUnit()">Draft Unit ($10)</button>
+                <button id="btnWave" onclick="startWave()">Execute Wave</button>
+            </div>
+        </div>
+
+        <!-- LINKS SECTION -->
+        <div class="links-box">
+            <strong>Requested Deliverables:</strong><br><br>
+            <strong>Web Link (Playable):</strong> <a href="#">(You are currently viewing the standalone playable file)</a><br>
+            <strong>GitHub Link:</strong> <a href="https://github.com/applicant-repo/gridmind-prototype">https://github.com/applicant-repo/gridmind-prototype</a> <i>(Simulated for this document)</i>
+        </div>
+
+        <!-- WRITEUP SECTION -->
+        <div class="writeup">
+            <h2>The Pitch</h2>
+            <p><strong>What is it:</strong> A hybrid-casual F2P tactical auto-battler. It takes the spatial grid-defense and merge mechanics of <em>Rush Royale</em> and fuses them with the draft-economy and synergy systems of <em>Teamfight Tactics</em>.</p>
+            <p><strong>Who’s it for:</strong> The midcore tactician. The player who loves deep systems design, economy management, and theory-crafting, but only has 3–5 minutes for a gameplay session during a commute or break.</p>
+            <p><strong>Why play it:</strong> It delivers the immediate, highly visual dopamine hit of merging units for exponential power spikes, paired with the intellectual satisfaction of outsmarting an AI that actively adapts to your build.</p>
+
+            <h2>Core Loop & First Session</h2>
+            <p><strong>The First 3 Minutes:</strong> The player is dropped into the grid. They spend starting capital to draft base units. They hit "Execute," and the wave resolves as a physics-based auto-battler. The player acts as a manager—drafting, positioning, and managing economy—rather than twitch-aiming.</p>
+            <p><strong>The Micro-Loop:</strong></p>
+            <ul>
+                <li><strong>Draft:</strong> Spend credits to populate the board.</li>
+                <li><strong>Merge:</strong> Drag/click two Lv1 units together to create a significantly stronger Lv2 unit.</li>
+                <li><strong>Execute:</strong> Watch the layout autonomously shred the enemy wave.</li>
+            </ul>
+            <p><strong>What brings them back tomorrow?</strong> The player hits a hard skill/stat wall around Wave 12. They die, but the session converts their score into "Neuro-Cores" (meta-currency). They immediately spend this to purchase a permanent starting +1 Grid Slot or a base DPS upgrade. The promise of effortlessly smashing through the early waves they just struggled with is the primary day-one retention driver.</p>
+
+            <h2>Progression and Metagame</h2>
+            <p><strong>Day-1 Hook:</strong> Unlocking the first "Commander AI." The game shifts from purely tactical (placing units) to strategic (deckbuilding). A Commander provides a passive board state (e.g., <em>10% chance for drafted units to duplicate</em>), completely altering how the player manages their economy.</p>
+            <p><strong>Months-Long Retention (The Elder Game):</strong></p>
+            <ul>
+                <li><strong>Horizontal Expansion:</strong> A Gacha system to collect and level diverse Commander classes and unit archetypes (Snipers, AoE Splash, EMPs, Buffers).</li>
+                <li><strong>Asynchronous PvP:</strong> Players upload their most successful defensive grids to the cloud. Other players draft "Breach" units and attempt to break their defenses.</li>
+                <li><strong>Deep Verticality:</strong> Standard F2P tiered progression paths (Cards + Gold to level up base stats of specific unit types), driving the long-term grind.</li>
+            </ul>
+
+            <h2>Money</h2>
+            <p><strong>How it makes money without feeling like a cash grab:</strong></p>
+            <ul>
+                <li><strong>Hybrid-Ad Economy:</strong> Rewarded video ads are strictly opt-in but highly contextual. E.g., "Watch an ad to freeze the shop for the next wave" or "Reroll your current draft."</li>
+                <li><strong>Gacha System:</strong> Base units are free and grindable. The premium Gacha is reserved for unlocking <em>Commanders</em>. We monetize horizontal variety (new playstyles) rather than strictly vertical power (pay-to-win).</li>
+                <li><strong>Battle Pass:</strong> The standard high-conversion live-ops engine. The free track drips upgrade materials; the premium track provides exclusive Commander cosmetics, emotes for asynchronous PvP, and early access to new unit archetypes.</li>
+            </ul>
+
+            <h2>AI Integration</h2>
+            <p><strong>How AI was used to build it:</strong> I used an LLM as a co-pilot to rapidly scaffold the HTML5 Canvas rendering, state machine, and vector math for projectile targeting. This allowed me to focus entirely on the F2P economy balancing (pricing, merge scaling, health curves) rather than wrestling with boilerplate JavaScript.</p>
+            <p><strong>Is AI part of the game itself?</strong> Yes, fundamentally. In the full production version of <em>Gridmind</em>, enemy wave generation is not a static JSON file. It is driven by an <strong>AI Dungeon Master</strong> on the backend. The AI analyzes the player's grid state in real-time. If the player is heavily indexing into single-target snipers, the AI dynamically generates waves of low-HP swarm enemies. If the player builds AoE splash damage, the AI sends fast, spread-out tanks. The game actively mutates to counter the player, forcing continuous adaptation.</p>
+
+            <h2>Shipping & Metrics</h2>
+            <p><strong>What to test first:</strong></p>
+            <ul>
+                <li><strong>CPI (Cost Per Install):</strong> Before writing heavy production code, run 3–5 visual hooks via Facebook/TikTok ads. If CPI is > $1.50 in T1 countries, the visual theme is dead, and we pivot the art style.</li>
+                <li><strong>FTUE Funnel (First Time User Experience):</strong> Identify exact churn points in the first 5 minutes of gameplay.</li>
+            </ul>
+            <p><strong>Kill Switches & Pivots:</strong></p>
+            <ul>
+                <li>If D1 retention is < 35%, the core loop isn't sticky enough. Overhaul combat feedback or kill the project.</li>
+                <li>If D1 is > 40% but D7 drops below 10%, the meta-progression is too shallow. Tune the economy curves.</li>
+            </ul>
+            <p><strong>Soft Launch Numbers to Watch:</strong></p>
+            <ul>
+                <li>D1 Retention (Target: &ge; 40%)</li>
+                <li>D7 Retention (Target: &ge; 15%)</li>
+                <li>Sessions per day (Target: 4+)</li>
+                <li>Session length (Target: 3–5 minutes)</li>
+            </ul>
+
+            <h2>Reference Games</h2>
+            <ul>
+                <li><strong>Rush Royale / Random Dice:</strong> Borrowed the spatial grid-based merging and random drafting economy. <em>Differentiation:</em> Removed real-time synchronous PvP (prone to latency/matchmaking issues) opting for asynchronous PvE against an adaptive AI.</li>
+                <li><strong>Vampire Survivors:</strong> Borrowed the overwhelming visual power fantasy and automated combat mechanics. <em>Differentiation:</em> Shifted player agency away from joystick movement into pre-wave spatial positioning and economy management.</li>
+                <li><strong>Teamfight Tactics (TFT):</strong> Borrowed the shop reroll economy and unit leveling structure. <em>Differentiation:</em> Condensed a 45-minute TFT match into a hyper-casual, 4-minute mobile session.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- GAME LOGIC -->
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let state = 'SHOP'; // SHOP, COMBAT, GAMEOVER
+        let gold = 50, wave = 1, hp = 10;
+        let grid = [], enemies = [], projectiles = [];
+        let selectedCell = null;
+        
+        const GRID_SIZE = 4;
+        const CELL_SIZE = 80;
+        const GRID_OFFSET_Y = 160; 
+        const GRID_OFFSET_X = (canvas.width - (GRID_SIZE * CELL_SIZE)) / 2;
+
+        for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) grid.push(null);
+
+        function updateHUD() {
+            document.getElementById('gold').innerText = gold;
+            document.getElementById('wave').innerText = wave;
+            document.getElementById('hp').innerText = hp;
+            document.getElementById('btnDraft').disabled = (gold < 10 || state !== 'SHOP' || grid.every(c => c !== null));
+            document.getElementById('btnWave').disabled = (state !== 'SHOP');
+        }
+
+        function draftUnit() {
+            if (gold < 10 || state !== 'SHOP') return;
+            let emptyIndices = grid.map((c, i) => c === null ? i : -1).filter(i => i !== -1);
+            if (emptyIndices.length === 0) return;
+            
+            gold -= 10;
+            let randIdx = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+            grid[randIdx] = { level: 1, damage: 15, range: 160, cooldown: 0, maxCooldown: 40 };
+            updateHUD();
+        }
+
+        function startWave() {
+            if (state !== 'SHOP') return;
+            state = 'COMBAT';
+            selectedCell = null;
+            let enemyCount = wave * 2 + 3;
+            enemies = [];
+            for(let i=0; i<enemyCount; i++) {
+                enemies.push({
+                    x: Math.random() * (canvas.width - 40) + 20,
+                    y: -Math.random() * 300 - 20,
+                    hp: 10 + (wave * 6),
+                    maxHp: 10 + (wave * 6),
+                    speed: 1 + (wave * 0.15)
+                });
+            }
+            updateHUD();
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (state !== 'SHOP') return;
+            const rect = canvas.getBoundingClientRect();
+            // Scale logic for responsive canvas
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX - GRID_OFFSET_X;
+            const y = (e.clientY - rect.top) * scaleY - GRID_OFFSET_Y;
+            
+            if (x >= 0 && x <= GRID_SIZE * CELL_SIZE && y >= 0 && y <= GRID_SIZE * CELL_SIZE) {
+                const col = Math.floor(x / CELL_SIZE);
+                const row = Math.floor(y / CELL_SIZE);
+                const idx = row * GRID_SIZE + col;
+                
+                if (grid[idx]) {
+                    if (selectedCell !== null && selectedCell !== idx) {
+                        let u1 = grid[selectedCell];
+                        let u2 = grid[idx];
+                        if (u1.level === u2.level) {
+                            // Merge
+                            grid[idx] = { 
+                                level: u1.level + 1, 
+                                damage: u1.damage * 2.5, 
+                                range: u1.range + 30, 
+                                cooldown: 0, 
+                                maxCooldown: Math.max(10, u1.maxCooldown - 8) 
+                            };
+                            grid[selectedCell] = null;
+                        }
+                        selectedCell = null;
+                    } else {
+                        selectedCell = idx; // Select
+                    }
+                } else {
+                    selectedCell = null; // Deselect on empty
+                }
+            }
+        });
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (state === 'GAMEOVER') {
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 36px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('CORE BREACHED', canvas.width/2, 200);
+                ctx.fillStyle = '#f8fafc';
+                ctx.font = '20px sans-serif';
+                ctx.fillText(`Survived to Wave ${wave}`, canvas.width/2, 250);
+                return;
+            }
+
+            // Draw Grid
+            for (let i = 0; i < grid.length; i++) {
+                let col = i % GRID_SIZE;
+                let row = Math.floor(i / GRID_SIZE);
+                let cx = GRID_OFFSET_X + col * CELL_SIZE;
+                let cy = GRID_OFFSET_Y + row * CELL_SIZE;
+
+                ctx.strokeStyle = '#334155';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(cx, cy, CELL_SIZE, CELL_SIZE);
+
+                if (grid[i]) {
+                    ctx.fillStyle = selectedCell === i ? '#38bdf8' : '#10b981';
+                    ctx.beginPath();
+                    ctx.arc(cx + CELL_SIZE/2, cy + CELL_SIZE/2, 20 + (grid[i].level * 3), 0, Math.PI * 2);
+                    ctx.fill();
+                    
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = 'bold 18px sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('L' + grid[i].level, cx + CELL_SIZE/2, cy + CELL_SIZE/2);
+                }
+            }
+
+            if (state === 'COMBAT') {
+                for (let i = enemies.length - 1; i >= 0; i--) {
+                    let e = enemies[i];
+                    e.y += e.speed;
+                    
+                    ctx.fillStyle = '#ef4444';
+                    ctx.fillRect(e.x - 12, e.y - 12, 24, 24);
+                    
+                    ctx.fillStyle = '#475569';
+                    ctx.fillRect(e.x - 12, e.y - 20, 24, 4);
+                    ctx.fillStyle = '#10b981';
+                    ctx.fillRect(e.x - 12, e.y - 20, 24 * (e.hp / e.maxHp), 4);
+
+                    if (e.y > canvas.height) {
+                        hp--;
+                        enemies.splice(i, 1);
+                        if (hp <= 0) state = 'GAMEOVER';
+                    }
+                }
+
+                for (let i = 0; i < grid.length; i++) {
+                    let unit = grid[i];
+                    if (!unit) continue;
+                    if (unit.cooldown > 0) unit.cooldown--;
+                    
+                    let cx = GRID_OFFSET_X + (i % GRID_SIZE) * CELL_SIZE + CELL_SIZE/2;
+                    let cy = GRID_OFFSET_Y + Math.floor(i / GRID_SIZE) * CELL_SIZE + CELL_SIZE/2;
+
+                    let target = null;
+                    let minDist = unit.range;
+                    for (let e of enemies) {
+                        let dist = Math.hypot(e.x - cx, e.y - cy);
+                        if (dist < minDist) { minDist = dist; target = e; }
+                    }
+
+                    if (target && unit.cooldown <= 0) {
+                        projectiles.push({ x: cx, y: cy, tx: target.x, ty: target.y, dmg: unit.damage, speed: 10 });
+                        unit.cooldown = unit.maxCooldown;
+                    }
+                }
+
+                for (let i = projectiles.length - 1; i >= 0; i--) {
+                    let p = projectiles[i];
+                    let dx = p.tx - p.x; let dy = p.ty - p.y;
+                    let dist = Math.hypot(dx, dy);
+                    if (dist < p.speed) {
+                        for (let j = 0; j < enemies.length; j++) {
+                            if (Math.hypot(enemies[j].x - p.tx, enemies[j].y - p.ty) < 25) {
+                                enemies[j].hp -= p.dmg;
+                                if (enemies[j].hp <= 0) {
+                                    enemies.splice(j, 1);
+                                    gold += 5; 
+                                }
+                                break;
+                            }
+                        }
+                        projectiles.splice(i, 1);
+                    } else {
+                        p.x += (dx / dist) * p.speed;
+                        p.y += (dy / dist) * p.speed;
+                        ctx.fillStyle = '#fde047';
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                }
+
+                if (enemies.length === 0 && hp > 0) {
+                    state = 'SHOP';
+                    wave++;
+                    gold += 20 + (wave * 3); 
+                }
+            }
+            
+            updateHUD();
+            requestAnimationFrame(gameLoop);
+        }
+        
+        // Start loop
+        requestAnimationFrame(gameLoop);
+    </script>
+</body>
+</html>
